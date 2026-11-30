@@ -57,14 +57,14 @@ replaced by idiomatic Rust iterators.
 Consequences: `internal/app` and `internal/service` fx wiring rebuilt by hand; chi middleware
 converted to tower layers/axum middleware; `lo.Map`/`lo.Filter` become `iter.map`/`iter.filter`.
 
-## ADR-006: Targets — Linux x86_64 + aarch64, MSRV 1.84, single static binary, no C deps
+## ADR-006: Targets — Linux x86_64 + aarch64, MSRV 1.89, single static binary, no C deps
 Status: accepted (2026-11-21)
 Context: repo AGENTS.md §4.F requires every CROSS_TARGETS target to build with CGO_ENABLED=0;
 single portable binary guarantee. rusqlite/sqlx-sqlite bundle libsqlite3 via cc → ruled out.
-Decision: Linux x86_64 and aarch64 release targets (Windows/macOS maybe later), MSRV 1.84,
+Decision: Linux x86_64 and aarch64 release targets (Windows/macOS maybe later), MSRV 1.89,
 single static binary, no C compiler required at build. SQLite crate must build without cc.
-Consequences: rules out rusqlite and sqlx-sqlite; research D4 (rust/research/modernc.org-sqlite.md)
-must find a no-C SQLite crate or the DB unit stays blocked.
+Consequences: rules out rusqlite and sqlx-sqlite; graphitesql (pure-Rust SQLite, no C, MSRV 1.89)
+is the chosen DB crate for internal/db/.
 
 ## ADR-007: Checkpoints — stop for go-ahead after every wave
 Status: accepted (2026-11-21)

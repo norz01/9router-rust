@@ -1,0 +1,31 @@
+[package]
+name = "sso-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+description = "Rust port of internal/handlers/sso — SSO settings handler (OIDC + SAML)"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+db-rs = { path = "../db-rs" }
+handlerutil-rs = { path = "../handlerutil-rs" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json"] }
+base64 = "0.22"
+regex = "1"
+url = "2.5"
+http = "1"
+
+[profile.release]
+lto = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

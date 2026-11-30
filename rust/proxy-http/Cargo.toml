@@ -1,0 +1,31 @@
+[package]
+name = "proxy-http"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+description = "Rust port of internal/proxy core HTTP transport: UpstreamError, DoRequest/SendOnce, retry policy, FallbackTransport, RelayTransport, gzip unwrap, no-proxy bypass"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["gzip", "stream", "rustls-tls"] }
+tokio = { version = "1", features = ["macros", "rt", "time", "sync"] }
+http = "1"
+url = "2"
+regex = "1"
+hex = "0.4"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

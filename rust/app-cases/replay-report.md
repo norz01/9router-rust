@@ -1,6 +1,6 @@
 # App replay
 
-Build: `/home/norz/projek/rust/9router-rust/rust/app/target/debug/app-9router-go`
+Build: `/root/9router-rust/rust/app/target/debug/app-9router-go`
 
 Passed: 24/24
 

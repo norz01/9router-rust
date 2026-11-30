@@ -4,17 +4,16 @@ mod units;
 use std::net::SocketAddr;
 
 use axum::serve::ListenerExt;
+use config_rs::load_config;
 use original::shutdown_signal;
 
 #[tokio::main]
 async fn main() {
     original::report_fallbacks();
+    let config = load_config();
     let original = original::Original::start().await;
     let app = units::router().with_state(original.clone());
-    let port = std::env::var("PORT")
-        .ok()
-        .and_then(|p| p.parse().ok())
-        .unwrap_or(8080);
+    let port = config.port as u16;
     let listener = tokio::net::TcpListener::bind(SocketAddr::from(([0, 0, 0, 0], port)))
         .await
         .expect("binding the port");

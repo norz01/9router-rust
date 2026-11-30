@@ -1,0 +1,203 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/root/9router-rust",
+  "unit": "internal/log/",
+  "language": "go",
+  "kind": "ffi",
+  "crate_name": "log-rs",
+  "exports": [
+    {
+      "name": "ConsoleEntries",
+      "file": "internal/log/log.go",
+      "line": 122,
+      "params": [],
+      "returns": "unknown[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]ConsoleEntry)",
+      "prototype": "func ConsoleEntries() []ConsoleEntry"
+    },
+    {
+      "name": "ClearConsoleLogs",
+      "file": "internal/log/log.go",
+      "line": 131,
+      "params": [],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func ClearConsoleLogs()"
+    },
+    {
+      "name": "SetLevel",
+      "file": "internal/log/log.go",
+      "line": 236,
+      "params": [
+        {
+          "name": "l",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "native_type": "Level"
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func SetLevel(l Level)"
+    },
+    {
+      "name": "GetLevel",
+      "file": "internal/log/log.go",
+      "line": 243,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(Level)",
+      "prototype": "func GetLevel() Level"
+    },
+    {
+      "name": "LevelString",
+      "file": "internal/log/log.go",
+      "line": 251,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func LevelString() string"
+    },
+    {
+      "name": "ParseLevel",
+      "file": "internal/log/log.go",
+      "line": 263,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[unknown, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(Level, bool)",
+      "prototype": "func ParseLevel(s string) (Level, bool)"
+    },
+    {
+      "name": "SetJSONFormat",
+      "file": "internal/log/log.go",
+      "line": 269,
+      "params": [
+        {
+          "name": "enable",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "bool"
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func SetJSONFormat(enable bool)"
+    },
+    {
+      "name": "MaskSecret",
+      "file": "internal/log/log.go",
+      "line": 282,
+      "params": [
+        {
+          "name": "secret",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func MaskSecret(secret string) string"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "SubscribeConsole",
+      "file": "internal/log/log.go",
+      "line": 149,
+      "reason": "takes or returns a channel"
+    },
+    {
+      "name": "Debug",
+      "file": "internal/log/log.go",
+      "line": 290,
+      "reason": "is variadic"
+    },
+    {
+      "name": "Info",
+      "file": "internal/log/log.go",
+      "line": 298,
+      "reason": "is variadic"
+    },
+    {
+      "name": "Warn",
+      "file": "internal/log/log.go",
+      "line": 306,
+      "reason": "is variadic"
+    },
+    {
+      "name": "Error",
+      "file": "internal/log/log.go",
+      "line": 314,
+      "reason": "is variadic"
+    },
+    {
+      "name": "DebugCtx",
+      "file": "internal/log/log.go",
+      "line": 322,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "InfoCtx",
+      "file": "internal/log/log.go",
+      "line": 330,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "WarnCtx",
+      "file": "internal/log/log.go",
+      "line": 338,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "ErrorCtx",
+      "file": "internal/log/log.go",
+      "line": 346,
+      "reason": "uses `context.Context` from another package"
+    }
+  ]
+}

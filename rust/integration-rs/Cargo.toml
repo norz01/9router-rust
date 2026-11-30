@@ -2,7 +2,7 @@
 name = "integration-rs"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.89"
 publish = false
 description = "Rust port of `internal/integration/`: integration test suite documentation (Go unit exports no functions; hand-crafted)"
 

@@ -1,0 +1,31 @@
+[package]
+name = "middleware-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+description = "Rust port of internal/middleware — auth, rate limiting, logging, request ID, body limits"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+axum = "0.8"
+db-rs = { path = "../db-rs" }
+handlerutil-rs = { path = "../handlerutil-rs" }
+keikey-rs = { path = "../keikey-rs" }
+models-rs = { path = "../models-rs" }
+policy-rs = { path = "../policy-rs" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2.5"
+
+[profile.release]
+lto = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

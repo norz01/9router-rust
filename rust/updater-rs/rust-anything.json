@@ -1,0 +1,161 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/root/9router-rust",
+  "unit": "internal/updater/",
+  "language": "go",
+  "kind": "ffi",
+  "crate_name": "updater-rs",
+  "exports": [
+    {
+      "name": "SetAutoUpdate",
+      "file": "internal/updater/updater.go",
+      "line": 83,
+      "params": [
+        {
+          "name": "enabled",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "bool"
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func SetAutoUpdate(enabled bool)"
+    },
+    {
+      "name": "IsAutoUpdateEnabled",
+      "file": "internal/updater/updater.go",
+      "line": 90,
+      "params": [],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsAutoUpdateEnabled() bool"
+    },
+    {
+      "name": "PerformSelfUpdate",
+      "file": "internal/updater/updater.go",
+      "line": 412,
+      "params": [
+        {
+          "name": "downloadURL",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "expectedSHA256",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(error)",
+      "prototype": "func PerformSelfUpdate(downloadURL, expectedSHA256 string) error"
+    },
+    {
+      "name": "ComputeSHA256",
+      "file": "internal/updater/updater.go",
+      "line": 688,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]byte"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func ComputeSHA256(data []byte) string"
+    },
+    {
+      "name": "RestartSelf",
+      "file": "internal/updater/updater.go",
+      "line": 777,
+      "params": [],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func RestartSelf()"
+    },
+    {
+      "name": "CompareVersions",
+      "file": "internal/updater/updater.go",
+      "line": 832,
+      "params": [
+        {
+          "name": "v1",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "v2",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(int)",
+      "prototype": "func CompareVersions(v1, v2 string) int"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "GetCachedInfo",
+      "file": "internal/updater/updater.go",
+      "line": 97,
+      "reason": "takes or returns a pointer (`*UpdateInfo`)"
+    },
+    {
+      "name": "GetStatus",
+      "file": "internal/updater/updater.go",
+      "line": 117,
+      "reason": "takes or returns a pointer (`*UpdaterStatus`)"
+    },
+    {
+      "name": "CheckUpdate",
+      "file": "internal/updater/updater.go",
+      "line": 165,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "StartBackgroundCheck",
+      "file": "internal/updater/updater.go",
+      "line": 694,
+      "reason": "uses `context.Context` from another package"
+    }
+  ]
+}

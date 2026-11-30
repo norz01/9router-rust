@@ -2,7 +2,7 @@
 name = "constants-rs"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.89"
 publish = false
 description = "Rust port of `internal/constants/`: application-wide constants and the default HTTP transport config"
 

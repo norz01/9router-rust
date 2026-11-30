@@ -1,0 +1,41 @@
+[package]
+name = "proxy-executor"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+description = "Rust port of internal/proxy/executor - provider executors (openai, antigravity, claude, codex, opencode, gemini, etc.)"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+db-rs = { path = "../db-rs" }
+constants-rs = { path = "../constants-rs" }
+providers-rs = { path = "../providers-rs" }
+proxy-http = { path = "../proxy-http" }
+proxy-sse = { path = "../proxy-sse" }
+proxy-stream = { path = "../proxy-stream" }
+proxy-aws = { path = "../proxy-aws" }
+proxy-executor-core = { path = "../proxy-executor-core" }
+translator-rs = { path = "../translator-rs" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hex = "0.4"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4", "v5"] }
+regex = "1"
+http = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "gzip", "rustls-tls"] }
+unicode-normalization = "0.1.26"
+sha2 = "0.11.2"
+
+[profile.release]
+lto = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

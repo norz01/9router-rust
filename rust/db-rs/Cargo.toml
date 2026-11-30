@@ -1,0 +1,38 @@
+[package]
+name = "db-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+description = "Rust port of internal/db — SQLite database layer for 9router gateway"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+graphitesql = "0.1.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+rand = "0.8"
+url = "2.5"
+vault-rs = { path = "../vault-rs" }
+budget-rs = { path = "../budget-rs" }
+handlerutil-rs = { path = "../handlerutil-rs" }
+models-rs = { path = "../models-rs" }
+analyticsrange-rs = { path = "../analyticsrange-rs" }
+pricing-rs = { path = "../pricing-rs" }
+audit-rs = { path = "../audit-rs" }
+chrono = "0.4"
+regex = "1"
+tracing = "0.1"
+
+[profile.release]
+lto = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

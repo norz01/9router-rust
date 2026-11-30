@@ -1,0 +1,61 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/root/9router-rust",
+  "unit": "internal/detection/",
+  "language": "go",
+  "kind": "ffi",
+  "crate_name": "detection-rs",
+  "exports": [
+    {
+      "name": "DetectLoops",
+      "file": "internal/detection/detect.go",
+      "line": 27,
+      "params": [
+        {
+          "name": "tools",
+          "ts_type": "unknown[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]ToolCallItem"
+        },
+        {
+          "name": "lastError",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "unknown[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]LoopFinding)",
+      "prototype": "func DetectLoops(tools []ToolCallItem, lastError string) []LoopFinding"
+    },
+    {
+      "name": "ExtractToolCallsFromOpenAIMessages",
+      "file": "internal/detection/detect.go",
+      "line": 187,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "unknown[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]OpenAIMessage"
+        }
+      ],
+      "returns": "unknown[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]ToolCallItem)",
+      "prototype": "func ExtractToolCallsFromOpenAIMessages(messages []OpenAIMessage) []ToolCallItem"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

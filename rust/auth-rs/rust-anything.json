@@ -1,0 +1,272 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/root/9router-rust",
+  "unit": "internal/auth/",
+  "language": "go",
+  "kind": "ffi",
+  "crate_name": "auth-rs",
+  "exports": [
+    {
+      "name": "CLIToken",
+      "file": "internal/auth/clitoken.go",
+      "line": 24,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func CLIToken() string"
+    },
+    {
+      "name": "ValidCLIToken",
+      "file": "internal/auth/clitoken.go",
+      "line": 36,
+      "params": [
+        {
+          "name": "provided",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func ValidCLIToken(provided string) bool"
+    },
+    {
+      "name": "Secret",
+      "file": "internal/auth/session.go",
+      "line": 39,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func Secret() string"
+    },
+    {
+      "name": "Verify",
+      "file": "internal/auth/session.go",
+      "line": 110,
+      "params": [
+        {
+          "name": "token",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "secret",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func Verify(token, secret string) bool"
+    },
+    {
+      "name": "LoginLocked",
+      "file": "internal/auth/session.go",
+      "line": 255,
+      "params": [
+        {
+          "name": "ip",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[boolean, int]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool, int)",
+      "prototype": "func LoginLocked(ip string) (bool, int)"
+    },
+    {
+      "name": "RecordLoginFail",
+      "file": "internal/auth/session.go",
+      "line": 276,
+      "params": [
+        {
+          "name": "ip",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(int)",
+      "prototype": "func RecordLoginFail(ip string) int"
+    },
+    {
+      "name": "RecordLoginSuccess",
+      "file": "internal/auth/session.go",
+      "line": 304,
+      "params": [
+        {
+          "name": "ip",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func RecordLoginSuccess(ip string)"
+    },
+    {
+      "name": "ResetLoginLimiter",
+      "file": "internal/auth/session.go",
+      "line": 311,
+      "params": [],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func ResetLoginLimiter()"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "RequireLogin",
+      "file": "internal/auth/session.go",
+      "line": 46,
+      "reason": "takes or returns a pointer (`*db.Repo`)"
+    },
+    {
+      "name": "Sign",
+      "file": "internal/auth/session.go",
+      "line": 80,
+      "reason": "uses `time.Time` from another package"
+    },
+    {
+      "name": "SignWith",
+      "file": "internal/auth/session.go",
+      "line": 85,
+      "reason": "uses `time.Time` from another package"
+    },
+    {
+      "name": "SessionValid",
+      "file": "internal/auth/session.go",
+      "line": 143,
+      "reason": "takes or returns a pointer (`*http.Request`)"
+    },
+    {
+      "name": "SessionClaimSet",
+      "file": "internal/auth/session.go",
+      "line": 154,
+      "reason": "takes or returns a pointer (`*http.Request`)"
+    },
+    {
+      "name": "SetCookie",
+      "file": "internal/auth/session.go",
+      "line": 202,
+      "reason": "uses `http.ResponseWriter` from another package"
+    },
+    {
+      "name": "ClearCookie",
+      "file": "internal/auth/session.go",
+      "line": 215,
+      "reason": "uses `http.ResponseWriter` from another package"
+    },
+    {
+      "name": "ParseCIDRList",
+      "file": "internal/auth/session.go",
+      "line": 362,
+      "reason": "uses `netip.Prefix` from another package"
+    },
+    {
+      "name": "DefaultCloudflareCIDRs",
+      "file": "internal/auth/session.go",
+      "line": 386,
+      "reason": "uses `netip.Prefix` from another package"
+    },
+    {
+      "name": "DefaultTrustedProxies",
+      "file": "internal/auth/session.go",
+      "line": 421,
+      "reason": "uses `netip.Prefix` from another package"
+    },
+    {
+      "name": "IsIPInPrefixes",
+      "file": "internal/auth/session.go",
+      "line": 442,
+      "reason": "uses `netip.Addr` from another package"
+    },
+    {
+      "name": "ResolveClientIP",
+      "file": "internal/auth/session.go",
+      "line": 453,
+      "reason": "takes or returns a pointer (`*http.Request`)"
+    },
+    {
+      "name": "LoginClientIP",
+      "file": "internal/auth/session.go",
+      "line": 499,
+      "reason": "takes or returns a pointer (`*http.Request`)"
+    },
+    {
+      "name": "ParseTokenFromConnection",
+      "file": "internal/auth/token.go",
+      "line": 34,
+      "reason": "takes or returns a pointer (`*TokenInfo`)"
+    },
+    {
+      "name": "ParseProviderSpecificData",
+      "file": "internal/auth/token.go",
+      "line": 51,
+      "reason": "takes or returns a pointer (`*ProviderSpecificData`)"
+    },
+    {
+      "name": "IsTokenExpired",
+      "file": "internal/auth/token.go",
+      "line": 71,
+      "reason": "takes or returns a pointer (`*TokenInfo`)"
+    },
+    {
+      "name": "RefreshToken",
+      "file": "internal/auth/token.go",
+      "line": 83,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "TunnelLoginBlocked",
+      "file": "internal/auth/tunnel.go",
+      "line": 14,
+      "reason": "takes or returns a pointer (`*http.Request`)"
+    }
+  ]
+}

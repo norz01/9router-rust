@@ -1,0 +1,88 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/root/9router-rust",
+  "unit": "internal/tracing/",
+  "language": "go",
+  "kind": "ffi",
+  "crate_name": "tracing-rs",
+  "exports": [
+    {
+      "name": "Record",
+      "file": "internal/tracing/tracing.go",
+      "line": 33,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "{ provider: string; model: string; status: string; durationMs: int; ttftMs: int; at: int }",
+          "optional": false,
+          "rest": false,
+          "native_type": "Span"
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func Record(s Span)"
+    },
+    {
+      "name": "Recent",
+      "file": "internal/tracing/tracing.go",
+      "line": 46,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "({ provider: string; model: string; status: string; durationMs: int; ttftMs: int; at: int })[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]Span)",
+      "prototype": "func Recent(n int) []Span"
+    },
+    {
+      "name": "LatencyByKey",
+      "file": "internal/tracing/tracing.go",
+      "line": 72,
+      "params": [],
+      "returns": "({ key: string; count: int; p50Ms: number; p95Ms: number; p99Ms: number; errors: int; lastAt: int; uptimeSecs: int })[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]LatencyStats)",
+      "prototype": "func LatencyByKey() []LatencyStats"
+    },
+    {
+      "name": "JSON",
+      "file": "internal/tracing/tracing.go",
+      "line": 124,
+      "params": [
+        {
+          "name": "n",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]byte, error)",
+      "prototype": "func JSON(n int) ([]byte, error)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

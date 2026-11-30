@@ -1,0 +1,404 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/root/9router-rust",
+  "unit": "internal/thinking/",
+  "language": "go",
+  "kind": "ffi",
+  "crate_name": "thinking-rs",
+  "exports": [
+    {
+      "name": "GeminiBudgetOutputFloor",
+      "file": "internal/thinking/gemini.go",
+      "line": 16,
+      "params": [
+        {
+          "name": "budget",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(int)",
+      "prototype": "func GeminiBudgetOutputFloor(budget int) int"
+    },
+    {
+      "name": "GeminiLevelOutputFloor",
+      "file": "internal/thinking/gemini.go",
+      "line": 32,
+      "params": [
+        {
+          "name": "level",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(int)",
+      "prototype": "func GeminiLevelOutputFloor(level string) int"
+    },
+    {
+      "name": "EffortToBudget",
+      "file": "internal/thinking/levels.go",
+      "line": 26,
+      "params": [
+        {
+          "name": "level",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[int, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(int, bool)",
+      "prototype": "func EffortToBudget(level string) (int, bool)"
+    },
+    {
+      "name": "BudgetForLevel",
+      "file": "internal/thinking/levels.go",
+      "line": 36,
+      "params": [
+        {
+          "name": "level",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(int)",
+      "prototype": "func BudgetForLevel(level string) int"
+    },
+    {
+      "name": "BudgetToLevel",
+      "file": "internal/thinking/levels.go",
+      "line": 45,
+      "params": [
+        {
+          "name": "budget",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func BudgetToLevel(budget int) string"
+    },
+    {
+      "name": "BudgetToEffort",
+      "file": "internal/thinking/levels.go",
+      "line": 69,
+      "params": [
+        {
+          "name": "budget",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func BudgetToEffort(budget int) string"
+    },
+    {
+      "name": "EffortToThinkingLevel",
+      "file": "internal/thinking/levels.go",
+      "line": 84,
+      "params": [
+        {
+          "name": "effort",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func EffortToThinkingLevel(effort string) string"
+    },
+    {
+      "name": "KnownEffort",
+      "file": "internal/thinking/levels.go",
+      "line": 101,
+      "params": [
+        {
+          "name": "level",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func KnownEffort(level string) bool"
+    },
+    {
+      "name": "NormalizeOpenAILevel",
+      "file": "internal/thinking/levels.go",
+      "line": 125,
+      "params": [
+        {
+          "name": "level",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "supported",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func NormalizeOpenAILevel(level string, supported []string) string"
+    },
+    {
+      "name": "NormalizeProviderThinkingMode",
+      "file": "internal/thinking/modes.go",
+      "line": 15,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[string, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string, bool)",
+      "prototype": "func NormalizeProviderThinkingMode(mode string) (string, bool)"
+    },
+    {
+      "name": "StripSuffix",
+      "file": "internal/thinking/suffix.go",
+      "line": 122,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func StripSuffix(model string) string"
+    },
+    {
+      "name": "BodyMentionsThinking",
+      "file": "internal/thinking/suffix.go",
+      "line": 263,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]byte"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func BodyMentionsThinking(raw []byte) bool"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "ClampDisableToMinimalJSON",
+      "file": "internal/thinking/clamp.go",
+      "line": 17,
+      "reason": "uses `providers.Capabilities` from another package"
+    },
+    {
+      "name": "ApplyClaudeThinkingOverride",
+      "file": "internal/thinking/claude.go",
+      "line": 22,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "ClaudeBudgetForLevel",
+      "file": "internal/thinking/claude.go",
+      "line": 53,
+      "reason": "uses `providers.Capabilities` from another package"
+    },
+    {
+      "name": "WithSuffixIntent",
+      "file": "internal/thinking/context.go",
+      "line": 16,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "SuffixIntentFromContext",
+      "file": "internal/thinking/context.go",
+      "line": 25,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "WithProviderThinkingModes",
+      "file": "internal/thinking/context.go",
+      "line": 42,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "ProviderThinkingMode",
+      "file": "internal/thinking/context.go",
+      "line": 55,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "Apply",
+      "file": "internal/thinking/format.go",
+      "line": 47,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "ApplyJSON",
+      "file": "internal/thinking/format.go",
+      "line": 126,
+      "reason": "takes or returns a pointer (`*Intent`)"
+    },
+    {
+      "name": "GeminiConfig",
+      "file": "internal/thinking/gemini.go",
+      "line": 49,
+      "reason": "takes or returns a pointer (`*Intent`)"
+    },
+    {
+      "name": "SetGeminiThinking",
+      "file": "internal/thinking/gemini.go",
+      "line": 116,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "EnsureGeminiOutputFloor",
+      "file": "internal/thinking/gemini.go",
+      "line": 139,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "Extract",
+      "file": "internal/thinking/intent.go",
+      "line": 56,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "CaptureThinking",
+      "file": "internal/thinking/intent.go",
+      "line": 134,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "ToLevel",
+      "file": "internal/thinking/levels.go",
+      "line": 150,
+      "reason": "takes or returns a pointer (`*Intent`)"
+    },
+    {
+      "name": "ToBudget",
+      "file": "internal/thinking/levels.go",
+      "line": 176,
+      "reason": "takes or returns a pointer (`*Intent`)"
+    },
+    {
+      "name": "ToGeminiThinkingLevel",
+      "file": "internal/thinking/levels.go",
+      "line": 211,
+      "reason": "takes or returns a pointer (`*Intent`)"
+    },
+    {
+      "name": "ToKimiReasoningEffort",
+      "file": "internal/thinking/levels.go",
+      "line": 222,
+      "reason": "takes or returns a pointer (`*Intent`)"
+    },
+    {
+      "name": "ParseSuffix",
+      "file": "internal/thinking/suffix.go",
+      "line": 14,
+      "reason": "takes or returns a pointer (`*Intent`)"
+    },
+    {
+      "name": "Strip",
+      "file": "internal/thinking/suffix.go",
+      "line": 137,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "NormalizeThinkingConfig",
+      "file": "internal/thinking/suffix.go",
+      "line": 208,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "ModelSuffixIntent",
+      "file": "internal/thinking/suffix.go",
+      "line": 290,
+      "reason": "takes or returns a pointer (`*Intent`)"
+    }
+  ]
+}

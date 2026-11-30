@@ -1,0 +1,26 @@
+[package]
+name = "mitmhandlers-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+description = "Rust port of internal/mitm/handlers — MITM proxy handlers for Antigravity, Codex, Copilot, Cursor, Kiro"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+http = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

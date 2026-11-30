@@ -1,0 +1,2883 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/root/9router-rust",
+  "unit": "internal/providers/",
+  "language": "go",
+  "kind": "ffi",
+  "crate_name": "providers-rs",
+  "exports": [
+    {
+      "name": "ResolveAlias",
+      "file": "internal/providers/aliases.go",
+      "line": 154,
+      "params": [
+        {
+          "name": "alias",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func ResolveAlias(alias string) string"
+    },
+    {
+      "name": "ResolveModelAlias",
+      "file": "internal/providers/aliases.go",
+      "line": 185,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[{ Model: string; ThinkingType: string; ReasoningEffort: string }, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(ModelAliasResolution, bool)",
+      "prototype": "func ResolveModelAlias(model string) (ModelAliasResolution, bool)"
+    },
+    {
+      "name": "IsNoAuthProvider",
+      "file": "internal/providers/aliases.go",
+      "line": 193,
+      "params": [
+        {
+          "name": "providerID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsNoAuthProvider(providerID string) bool"
+    },
+    {
+      "name": "GetProviderAlias",
+      "file": "internal/providers/aliases.go",
+      "line": 209,
+      "params": [
+        {
+          "name": "providerID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func GetProviderAlias(providerID string) string"
+    },
+    {
+      "name": "IsAntigravityTOSViolation",
+      "file": "internal/providers/antigravity_ban.go",
+      "line": 51,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "body",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]byte"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsAntigravityTOSViolation(status int, body []byte) bool"
+    },
+    {
+      "name": "ExtractAppealURL",
+      "file": "internal/providers/antigravity_ban.go",
+      "line": 90,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]byte"
+        }
+      ],
+      "returns": "[string, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string, bool)",
+      "prototype": "func ExtractAppealURL(body []byte) (url string, ok bool)"
+    },
+    {
+      "name": "IsGoogleAppealURL",
+      "file": "internal/providers/antigravity_ban.go",
+      "line": 132,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsGoogleAppealURL(raw string) bool"
+    },
+    {
+      "name": "LooksLikeAccountDeactivated",
+      "file": "internal/providers/antigravity_ban.go",
+      "line": 157,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func LooksLikeAccountDeactivated(text string) bool"
+    },
+    {
+      "name": "RedactAppealURLs",
+      "file": "internal/providers/antigravity_ban.go",
+      "line": 179,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func RedactAppealURLs(text string) string"
+    },
+    {
+      "name": "IsDiscoverableAntigravityModel",
+      "file": "internal/providers/antigravity_models.go",
+      "line": 57,
+      "params": [
+        {
+          "name": "modelID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsDiscoverableAntigravityModel(modelID string) bool"
+    },
+    {
+      "name": "AntigravityUserAgentFor",
+      "file": "internal/providers/antigravity_profile.go",
+      "line": 85,
+      "params": [
+        {
+          "name": "profile",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "native_type": "AntigravityClientProfile"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func AntigravityUserAgentFor(profile AntigravityClientProfile) string"
+    },
+    {
+      "name": "InvalidateCapabilitiesCache",
+      "file": "internal/providers/capabilities.go",
+      "line": 22,
+      "params": [],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func InvalidateCapabilitiesCache()"
+    },
+    {
+      "name": "SetCustomModelCaps",
+      "file": "internal/providers/capabilities.go",
+      "line": 41,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "caps",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "native_type": "Capabilities"
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func SetCustomModelCaps(provider, model string, caps Capabilities)"
+    },
+    {
+      "name": "GetCustomModelCaps",
+      "file": "internal/providers/capabilities.go",
+      "line": 79,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[unknown, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(Capabilities, bool)",
+      "prototype": "func GetCustomModelCaps(provider, model string) (Capabilities, bool)"
+    },
+    {
+      "name": "ClearCustomModelCaps",
+      "file": "internal/providers/capabilities.go",
+      "line": 99,
+      "params": [],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func ClearCustomModelCaps()"
+    },
+    {
+      "name": "IsJailbreakModel",
+      "file": "internal/providers/capabilities.go",
+      "line": 139,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsJailbreakModel(model string) bool"
+    },
+    {
+      "name": "GetModelTokenLimits",
+      "file": "internal/providers/capabilities.go",
+      "line": 1014,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[int, int]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(int, int)",
+      "prototype": "func GetModelTokenLimits(model string) (contextWindow int, maxOutput int)"
+    },
+    {
+      "name": "GetCapabilitiesForModel",
+      "file": "internal/providers/capabilities.go",
+      "line": 1118,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(Capabilities)",
+      "prototype": "func GetCapabilitiesForModel(provider, model string) Capabilities"
+    },
+    {
+      "name": "AggregateComboCapabilities",
+      "file": "internal/providers/capabilities.go",
+      "line": 1391,
+      "params": [
+        {
+          "name": "leaves",
+          "ts_type": "unknown[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]CapabilitiesDetail"
+        }
+      ],
+      "returns": "[unknown, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(ComboCapabilities, bool)",
+      "prototype": "func AggregateComboCapabilities(leaves []CapabilitiesDetail) (ComboCapabilities, bool)"
+    },
+    {
+      "name": "GetCapabilitiesDetailForModel",
+      "file": "internal/providers/capabilities.go",
+      "line": 1427,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(CapabilitiesDetail)",
+      "prototype": "func GetCapabilitiesDetailForModel(provider, model string) CapabilitiesDetail"
+    },
+    {
+      "name": "CommandcodeGoatTarget",
+      "file": "internal/providers/capabilities_commandcode_goat.go",
+      "line": 29,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func CommandcodeGoatTarget(model string) string"
+    },
+    {
+      "name": "CommandcodeGoatModels",
+      "file": "internal/providers/capabilities_commandcode_goat.go",
+      "line": 37,
+      "params": [],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]string)",
+      "prototype": "func CommandcodeGoatModels() []string"
+    },
+    {
+      "name": "GetCatalogState",
+      "file": "internal/providers/catalog_sync.go",
+      "line": 117,
+      "params": [],
+      "returns": "{ running: boolean; lastSync: string; lastError: string; etag: string; modelCount: int }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(CatalogSyncState)",
+      "prototype": "func GetCatalogState() CatalogSyncState"
+    },
+    {
+      "name": "GetCatalogLimits",
+      "file": "internal/providers/catalog_sync.go",
+      "line": 195,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[int, int]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(int, int)",
+      "prototype": "func GetCatalogLimits(provider, model string) (contextWindow, maxOutput int)"
+    },
+    {
+      "name": "LoadCatalogFromFile",
+      "file": "internal/providers/catalog_sync.go",
+      "line": 241,
+      "params": [
+        {
+          "name": "filePath",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(error)",
+      "prototype": "func LoadCatalogFromFile(filePath string) error"
+    },
+    {
+      "name": "IsCustomCompatible",
+      "file": "internal/providers/category.go",
+      "line": 53,
+      "params": [
+        {
+          "name": "providerID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsCustomCompatible(providerID string) bool"
+    },
+    {
+      "name": "SectionCategory",
+      "file": "internal/providers/category.go",
+      "line": 63,
+      "params": [
+        {
+          "name": "cat",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "native_type": "Category"
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(Category)",
+      "prototype": "func SectionCategory(cat Category) Category"
+    },
+    {
+      "name": "GetCategoryLabel",
+      "file": "internal/providers/category.go",
+      "line": 71,
+      "params": [
+        {
+          "name": "cat",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "native_type": "Category"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func GetCategoryLabel(cat Category) string"
+    },
+    {
+      "name": "GetProviderMeta",
+      "file": "internal/providers/category.go",
+      "line": 94,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[unknown, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(ProviderMeta, bool)",
+      "prototype": "func GetProviderMeta(id string) (ProviderMeta, bool)"
+    },
+    {
+      "name": "ClassifyProvider",
+      "file": "internal/providers/category.go",
+      "line": 125,
+      "params": [
+        {
+          "name": "providerID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[unknown, string, string]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(Category, string, string)",
+      "prototype": "func ClassifyProvider(providerID string) (category Category, categoryLabel string, displayName string)"
+    },
+    {
+      "name": "NoAuthProviders",
+      "file": "internal/providers/category.go",
+      "line": 222,
+      "params": [],
+      "returns": "unknown[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]ProviderMeta)",
+      "prototype": "func NoAuthProviders() []ProviderMeta"
+    },
+    {
+      "name": "IsNoAuthMeta",
+      "file": "internal/providers/category.go",
+      "line": 249,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsNoAuthMeta(id string) bool"
+    },
+    {
+      "name": "IsChatMeta",
+      "file": "internal/providers/category.go",
+      "line": 257,
+      "params": [
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsChatMeta(id string) bool"
+    },
+    {
+      "name": "ServiceKindLabels",
+      "file": "internal/providers/category.go",
+      "line": 286,
+      "params": [],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(map[string]string)",
+      "prototype": "func ServiceKindLabels() map[string]string"
+    },
+    {
+      "name": "NodePlatform",
+      "file": "internal/providers/cline_identity.go",
+      "line": 28,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func NodePlatform() string"
+    },
+    {
+      "name": "ClineIdentityHeaders",
+      "file": "internal/providers/cline_identity.go",
+      "line": 45,
+      "params": [
+        {
+          "name": "version",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "extra",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false,
+          "native_type": "map[string]string"
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(map[string]string)",
+      "prototype": "func ClineIdentityHeaders(version string, extra map[string]string) map[string]string"
+    },
+    {
+      "name": "EffectiveStatus",
+      "file": "internal/providers/connection_status.go",
+      "line": 52,
+      "params": [
+        {
+          "name": "isActive",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "testStatus",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "hasActiveCooldown",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "bool"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func EffectiveStatus(isActive int, testStatus string, hasActiveCooldown bool) string"
+    },
+    {
+      "name": "HasActiveCooldown",
+      "file": "internal/providers/connection_status.go",
+      "line": 61,
+      "params": [
+        {
+          "name": "dataJSON",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func HasActiveCooldown(dataJSON string) bool"
+    },
+    {
+      "name": "ConnectionStatus",
+      "file": "internal/providers/connection_status.go",
+      "line": 75,
+      "params": [
+        {
+          "name": "isActive",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "dataJSON",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[string, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string, bool)",
+      "prototype": "func ConnectionStatus(isActive int, dataJSON string) (status string, effectivelyActive bool)"
+    },
+    {
+      "name": "EffectiveStatusWithError",
+      "file": "internal/providers/connection_status.go",
+      "line": 110,
+      "params": [
+        {
+          "name": "isActive",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "testStatus",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "hasActiveCooldown",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "bool"
+        },
+        {
+          "name": "lastError",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func EffectiveStatusWithError(isActive int, testStatus string, hasActiveCooldown bool, lastError string) string"
+    },
+    {
+      "name": "IsEffectivelyActive",
+      "file": "internal/providers/connection_status.go",
+      "line": 203,
+      "params": [
+        {
+          "name": "isActive",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "testStatus",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "hasActiveCooldown",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "bool"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsEffectivelyActive(isActive int, testStatus string, hasActiveCooldown bool) bool"
+    },
+    {
+      "name": "IsEffectivelyActiveWithError",
+      "file": "internal/providers/connection_status.go",
+      "line": 208,
+      "params": [
+        {
+          "name": "isActive",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "testStatus",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "hasActiveCooldown",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "bool"
+        },
+        {
+          "name": "lastError",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsEffectivelyActiveWithError(isActive int, testStatus string, hasActiveCooldown bool, lastError string) bool"
+    },
+    {
+      "name": "StatusVariant",
+      "file": "internal/providers/connection_status.go",
+      "line": 219,
+      "params": [
+        {
+          "name": "isActive",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "effectiveStatus",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func StatusVariant(isActive int, effectiveStatus string) string"
+    },
+    {
+      "name": "DeprecationKey",
+      "file": "internal/providers/deprecation.go",
+      "line": 68,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func DeprecationKey(provider, model string) string"
+    },
+    {
+      "name": "SplitDeprecationKey",
+      "file": "internal/providers/deprecation.go",
+      "line": 73,
+      "params": [
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[string, string, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string, string, bool)",
+      "prototype": "func SplitDeprecationKey(key string) (provider, model string, ok bool)"
+    },
+    {
+      "name": "DeprecationKeyForEntry",
+      "file": "internal/providers/deprecation.go",
+      "line": 84,
+      "params": [
+        {
+          "name": "entry",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[string, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string, bool)",
+      "prototype": "func DeprecationKeyForEntry(entry string) (string, bool)"
+    },
+    {
+      "name": "IsModelDeprecation",
+      "file": "internal/providers/deprecation.go",
+      "line": 159,
+      "params": [
+        {
+          "name": "statusCode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "body",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]byte"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsModelDeprecation(statusCode int, body []byte) bool"
+    },
+    {
+      "name": "ParseModelDeprecation",
+      "file": "internal/providers/deprecation.go",
+      "line": 224,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]byte"
+        }
+      ],
+      "returns": "{ Message: string; Successor: string }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(DeprecationDetail)",
+      "prototype": "func ParseModelDeprecation(body []byte) DeprecationDetail"
+    },
+    {
+      "name": "LooksLikeQuotaExhausted",
+      "file": "internal/providers/errorclassify.go",
+      "line": 205,
+      "params": [
+        {
+          "name": "errorText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func LooksLikeQuotaExhausted(errorText string) bool"
+    },
+    {
+      "name": "LooksLikePermanentFailure",
+      "file": "internal/providers/errorclassify.go",
+      "line": 270,
+      "params": [
+        {
+          "name": "errorText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func LooksLikePermanentFailure(errorText string) bool"
+    },
+    {
+      "name": "LooksLikeThrottleWindow",
+      "file": "internal/providers/errorclassify.go",
+      "line": 310,
+      "params": [
+        {
+          "name": "errorText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func LooksLikeThrottleWindow(errorText string) bool"
+    },
+    {
+      "name": "LooksLikeRateLimited",
+      "file": "internal/providers/errorclassify.go",
+      "line": 326,
+      "params": [
+        {
+          "name": "errorText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func LooksLikeRateLimited(errorText string) bool"
+    },
+    {
+      "name": "IsModelFitError",
+      "file": "internal/providers/errorclassify.go",
+      "line": 387,
+      "params": [
+        {
+          "name": "statusCode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "body",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]byte"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsModelFitError(statusCode int, body []byte) bool"
+    },
+    {
+      "name": "GetQuotaCooldown",
+      "file": "internal/providers/errorclassify.go",
+      "line": 402,
+      "params": [
+        {
+          "name": "backoffLevel",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(int)",
+      "prototype": "func GetQuotaCooldown(backoffLevel int) int"
+    },
+    {
+      "name": "ClassifyError",
+      "file": "internal/providers/errorclassify.go",
+      "line": 448,
+      "params": [
+        {
+          "name": "statusCode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "errorText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "backoffLevel",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "{ ShouldFallback: boolean; CooldownMs: int; NewBackoffLevel: int }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(ErrorClassification)",
+      "prototype": "func ClassifyError(statusCode int, errorText string, backoffLevel int) ErrorClassification"
+    },
+    {
+      "name": "ClassifyErrorForProvider",
+      "file": "internal/providers/errorclassify.go",
+      "line": 455,
+      "params": [
+        {
+          "name": "statusCode",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "errorText",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "backoffLevel",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "{ ShouldFallback: boolean; CooldownMs: int; NewBackoffLevel: int }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(ErrorClassification)",
+      "prototype": "func ClassifyErrorForProvider(statusCode int, errorText string, backoffLevel int, provider string) ErrorClassification"
+    },
+    {
+      "name": "EncodeEventFrame",
+      "file": "internal/providers/eventstream.go",
+      "line": 259,
+      "params": [
+        {
+          "name": "headers",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false,
+          "native_type": "map[string]string"
+        },
+        {
+          "name": "payload",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]byte"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]byte)",
+      "prototype": "func EncodeEventFrame(headers map[string]string, payload []byte) []byte"
+    },
+    {
+      "name": "ProviderHasFreeModels",
+      "file": "internal/providers/freemodels.go",
+      "line": 222,
+      "params": [
+        {
+          "name": "providerID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func ProviderHasFreeModels(providerID string) bool"
+    },
+    {
+      "name": "IsFreeModel",
+      "file": "internal/providers/freemodels.go",
+      "line": 295,
+      "params": [
+        {
+          "name": "providerID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "native_type": "FreeModelCandidate"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsFreeModel(providerID string, model FreeModelCandidate) bool"
+    },
+    {
+      "name": "IsModelFreeBadge",
+      "file": "internal/providers/freemodels.go",
+      "line": 306,
+      "params": [
+        {
+          "name": "providerID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "native_type": "FreeModelCandidate"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsModelFreeBadge(providerID string, model FreeModelCandidate) bool"
+    },
+    {
+      "name": "FreePiIsDailyQuotaCode",
+      "file": "internal/providers/freepi.go",
+      "line": 94,
+      "params": [
+        {
+          "name": "code",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func FreePiIsDailyQuotaCode(code string) bool"
+    },
+    {
+      "name": "FreePiVersionSnapshotForTesting",
+      "file": "internal/providers/freepi_version.go",
+      "line": 187,
+      "params": [],
+      "returns": "{ min: string; latest: string }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(FreePiClientVersionInfo)",
+      "prototype": "func FreePiVersionSnapshotForTesting() FreePiClientVersionInfo"
+    },
+    {
+      "name": "ResetFreePiClientVersionForTesting",
+      "file": "internal/providers/freepi_version.go",
+      "line": 196,
+      "params": [],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func ResetFreePiClientVersionForTesting()"
+    },
+    {
+      "name": "GitHubCopilotCLIVersionString",
+      "file": "internal/providers/github_copilot_profile.go",
+      "line": 52,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func GitHubCopilotCLIVersionString() string"
+    },
+    {
+      "name": "GitHubCopilotChatUserAgent",
+      "file": "internal/providers/github_copilot_profile.go",
+      "line": 63,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func GitHubCopilotChatUserAgent() string"
+    },
+    {
+      "name": "GitHubCopilotCLIUserAgent",
+      "file": "internal/providers/github_copilot_profile.go",
+      "line": 69,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func GitHubCopilotCLIUserAgent() string"
+    },
+    {
+      "name": "GitHubCopilotEditorVersion",
+      "file": "internal/providers/github_copilot_profile.go",
+      "line": 75,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func GitHubCopilotEditorVersion() string"
+    },
+    {
+      "name": "GitHubCopilotMachineID",
+      "file": "internal/providers/github_copilot_profile.go",
+      "line": 90,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func GitHubCopilotMachineID() string"
+    },
+    {
+      "name": "GitHubCopilotChatHeaders",
+      "file": "internal/providers/github_copilot_profile.go",
+      "line": 121,
+      "params": [
+        {
+          "name": "accept",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "initiator",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(map[string]string)",
+      "prototype": "func GitHubCopilotChatHeaders(accept, initiator string) map[string]string"
+    },
+    {
+      "name": "GitHubCopilotRefreshHeaders",
+      "file": "internal/providers/github_copilot_profile.go",
+      "line": 150,
+      "params": [
+        {
+          "name": "authorization",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(map[string]string)",
+      "prototype": "func GitHubCopilotRefreshHeaders(authorization string) map[string]string"
+    },
+    {
+      "name": "KiroEffectiveProfileARN",
+      "file": "internal/providers/kiro_profile.go",
+      "line": 25,
+      "params": [
+        {
+          "name": "authMethod",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "profileARN",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func KiroEffectiveProfileARN(authMethod, profileARN string) string"
+    },
+    {
+      "name": "KiroDefaultProfileARN",
+      "file": "internal/providers/kiro_profile.go",
+      "line": 38,
+      "params": [
+        {
+          "name": "authMethod",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func KiroDefaultProfileARN(authMethod string) string"
+    },
+    {
+      "name": "KiroCatalogRegion",
+      "file": "internal/providers/kiro_profile.go",
+      "line": 53,
+      "params": [
+        {
+          "name": "region",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func KiroCatalogRegion(region string) string"
+    },
+    {
+      "name": "OutputAlias",
+      "file": "internal/providers/model_alias.go",
+      "line": 24,
+      "params": [
+        {
+          "name": "providerID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "prefix",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func OutputAlias(providerID, prefix string) string"
+    },
+    {
+      "name": "NormalizeModelAlias",
+      "file": "internal/providers/model_alias.go",
+      "line": 51,
+      "params": [
+        {
+          "name": "alias",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "nodePrefixByID",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false,
+          "native_type": "map[string]string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func NormalizeModelAlias(alias string, nodePrefixByID map[string]string) string"
+    },
+    {
+      "name": "IsGeneratedNodeID",
+      "file": "internal/providers/model_alias.go",
+      "line": 72,
+      "params": [
+        {
+          "name": "providerID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsGeneratedNodeID(providerID string) bool"
+    },
+    {
+      "name": "IsClaudeCodeNodeID",
+      "file": "internal/providers/model_alias.go",
+      "line": 109,
+      "params": [
+        {
+          "name": "providerID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsClaudeCodeNodeID(providerID string) bool"
+    },
+    {
+      "name": "GetModelFormats",
+      "file": "internal/providers/model_formats.go",
+      "line": 236,
+      "params": [
+        {
+          "name": "aliasOrID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "modelID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[{ TargetFormat: string; SupportedFormats: string[] }, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(ModelFormats, bool)",
+      "prototype": "func GetModelFormats(aliasOrID, modelID string) (ModelFormats, bool)"
+    },
+    {
+      "name": "IsOpencodeFreeTierModel",
+      "file": "internal/providers/model_formats.go",
+      "line": 309,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "baseModelID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsOpencodeFreeTierModel(provider, baseModelID string) bool"
+    },
+    {
+      "name": "CanonicalModelName",
+      "file": "internal/providers/model_renames.go",
+      "line": 15,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func CanonicalModelName(name string) string"
+    },
+    {
+      "name": "ResolveModelTransport",
+      "file": "internal/providers/model_transport.go",
+      "line": 27,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func ResolveModelTransport(provider, model string) string"
+    },
+    {
+      "name": "CodexUpstreamModelID",
+      "file": "internal/providers/model_upstream_id.go",
+      "line": 38,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func CodexUpstreamModelID(model string) string"
+    },
+    {
+      "name": "MatchModelPattern",
+      "file": "internal/providers/modelpattern.go",
+      "line": 17,
+      "params": [
+        {
+          "name": "pattern",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "modelID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func MatchModelPattern(pattern, modelID string) bool"
+    },
+    {
+      "name": "MatchAllowPattern",
+      "file": "internal/providers/modelpattern.go",
+      "line": 34,
+      "params": [
+        {
+          "name": "pattern",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "modelID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func MatchAllowPattern(pattern, modelID string) bool"
+    },
+    {
+      "name": "IsDenyEntry",
+      "file": "internal/providers/modelpattern.go",
+      "line": 70,
+      "params": [
+        {
+          "name": "entry",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[string, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string, bool)",
+      "prototype": "func IsDenyEntry(entry string) (string, bool)"
+    },
+    {
+      "name": "MatchDenyEntry",
+      "file": "internal/providers/modelpattern.go",
+      "line": 90,
+      "params": [
+        {
+          "name": "term",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "candidate",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func MatchDenyEntry(term, candidate string) bool"
+    },
+    {
+      "name": "ShouldApplyNousAttribution",
+      "file": "internal/providers/nous.go",
+      "line": 254,
+      "params": [
+        {
+          "name": "rawURL",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func ShouldApplyNousAttribution(rawURL string) bool"
+    },
+    {
+      "name": "ApplyNousThinking",
+      "file": "internal/providers/nous.go",
+      "line": 285,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]byte"
+        },
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]byte)",
+      "prototype": "func ApplyNousThinking(body []byte, provider string) []byte"
+    },
+    {
+      "name": "ApplyNousAttribution",
+      "file": "internal/providers/nous.go",
+      "line": 391,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]byte"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]byte)",
+      "prototype": "func ApplyNousAttribution(body []byte) []byte"
+    },
+    {
+      "name": "IsNousApiKeyAccepted",
+      "file": "internal/providers/nous.go",
+      "line": 469,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsNousApiKeyAccepted(status int) bool"
+    },
+    {
+      "name": "GetNousApiKeyValidationError",
+      "file": "internal/providers/nous.go",
+      "line": 474,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func GetNousApiKeyValidationError(status int) string"
+    },
+    {
+      "name": "GetOpenDesignLane",
+      "file": "internal/providers/opendesign_lane.go",
+      "line": 7,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func GetOpenDesignLane(model string) string"
+    },
+    {
+      "name": "BedrockModelFamily",
+      "file": "internal/providers/providers.go",
+      "line": 126,
+      "params": [
+        {
+          "name": "providerID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[boolean, string]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool, string)",
+      "prototype": "func BedrockModelFamily(providerID, model string) (ok bool, hint string)"
+    },
+    {
+      "name": "ModelsListHeaders",
+      "file": "internal/providers/providers.go",
+      "line": 276,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(map[string]string)",
+      "prototype": "func ModelsListHeaders(provider string) map[string]string"
+    },
+    {
+      "name": "ModelsListURL",
+      "file": "internal/providers/providers.go",
+      "line": 282,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func ModelsListURL(provider string) string"
+    },
+    {
+      "name": "WithoutBetaFlag",
+      "file": "internal/providers/providers.go",
+      "line": 297,
+      "params": [
+        {
+          "name": "headers",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false,
+          "native_type": "map[string]string"
+        },
+        {
+          "name": "flag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(map[string]string)",
+      "prototype": "func WithoutBetaFlag(headers map[string]string, flag string) map[string]string"
+    },
+    {
+      "name": "WithHeader",
+      "file": "internal/providers/providers.go",
+      "line": 340,
+      "params": [
+        {
+          "name": "headers",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false,
+          "native_type": "map[string]string"
+        },
+        {
+          "name": "key",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(map[string]string)",
+      "prototype": "func WithHeader(headers map[string]string, key, value string) map[string]string"
+    },
+    {
+      "name": "MergeHeaderOverrides",
+      "file": "internal/providers/providers.go",
+      "line": 358,
+      "params": [
+        {
+          "name": "headers",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false,
+          "native_type": "map[string]string"
+        },
+        {
+          "name": "overrides",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false,
+          "native_type": "map[string]string"
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(map[string]string)",
+      "prototype": "func MergeHeaderOverrides(headers, overrides map[string]string) map[string]string"
+    },
+    {
+      "name": "ApplyHeaderOverrides",
+      "file": "internal/providers/providers.go",
+      "line": 382,
+      "params": [
+        {
+          "name": "headers",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false,
+          "native_type": "map[string]string"
+        },
+        {
+          "name": "overrides",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false,
+          "native_type": "map[string]string"
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(map[string]string)",
+      "prototype": "func ApplyHeaderOverrides(headers, overrides map[string]string) map[string]string"
+    },
+    {
+      "name": "PreservesCacheControl",
+      "file": "internal/providers/providers.go",
+      "line": 1582,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func PreservesCacheControl(provider string) bool"
+    },
+    {
+      "name": "StrictReasoningRemoving",
+      "file": "internal/providers/providers.go",
+      "line": 1594,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func StrictReasoningRemoving(provider string) bool"
+    },
+    {
+      "name": "IsLocalByDesign",
+      "file": "internal/providers/providers.go",
+      "line": 1604,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsLocalByDesign(provider string) bool"
+    },
+    {
+      "name": "WithAnthropicBeta",
+      "file": "internal/providers/providers.go",
+      "line": 1628,
+      "params": [
+        {
+          "name": "headers",
+          "ts_type": "Record<string, string>",
+          "optional": false,
+          "rest": false,
+          "native_type": "map[string]string"
+        },
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(map[string]string)",
+      "prototype": "func WithAnthropicBeta(headers map[string]string, value string) map[string]string"
+    },
+    {
+      "name": "GetProviderModelKind",
+      "file": "internal/providers/registry_models.go",
+      "line": 787,
+      "params": [
+        {
+          "name": "aliasOrID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "modelID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func GetProviderModelKind(aliasOrID, modelID string) string"
+    },
+    {
+      "name": "IsFreeTierModel",
+      "file": "internal/providers/registry_models.go",
+      "line": 823,
+      "params": [
+        {
+          "name": "modelID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsFreeTierModel(modelID string) bool"
+    },
+    {
+      "name": "GetProviderModels",
+      "file": "internal/providers/registry_models.go",
+      "line": 830,
+      "params": [
+        {
+          "name": "aliasOrID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]string)",
+      "prototype": "func GetProviderModels(aliasOrID string) []string"
+    },
+    {
+      "name": "ThinkingFormatFor",
+      "file": "internal/providers/thinking_format.go",
+      "line": 11,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func ThinkingFormatFor(provider string) string"
+    },
+    {
+      "name": "ModelStrip",
+      "file": "internal/providers/thinking_format.go",
+      "line": 33,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]string)",
+      "prototype": "func ModelStrip(provider, model string) []string"
+    },
+    {
+      "name": "GetThinkingLevels",
+      "file": "internal/providers/thinking_levels.go",
+      "line": 207,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]string)",
+      "prototype": "func GetThinkingLevels(provider, model string) []string"
+    },
+    {
+      "name": "ResolveKiroEffortPath",
+      "file": "internal/providers/thinking_levels.go",
+      "line": 290,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func ResolveKiroEffortPath(model string) string"
+    },
+    {
+      "name": "ClampDeepseekEffort",
+      "file": "internal/providers/thinking_levels.go",
+      "line": 357,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "level",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func ClampDeepseekEffort(provider, model, level string) string"
+    },
+    {
+      "name": "ClampGeminiLevel",
+      "file": "internal/providers/thinking_levels.go",
+      "line": 375,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "level",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func ClampGeminiLevel(provider, model, level string) string"
+    },
+    {
+      "name": "ZedCloudBaseURL",
+      "file": "internal/providers/zed.go",
+      "line": 45,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func ZedCloudBaseURL() string"
+    },
+    {
+      "name": "SetZedCloudBaseURL",
+      "file": "internal/providers/zed.go",
+      "line": 49,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func SetZedCloudBaseURL(url string)"
+    },
+    {
+      "name": "ZedAuthHeader",
+      "file": "internal/providers/zed.go",
+      "line": 185,
+      "params": [
+        {
+          "name": "creds",
+          "ts_type": "{ AccessToken: string; UserID: string; OrganizationID: string; SystemID: string }",
+          "optional": false,
+          "rest": false,
+          "native_type": "ZedCredentials"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func ZedAuthHeader(creds ZedCredentials) string"
+    },
+    {
+      "name": "ZedWireProvider",
+      "file": "internal/providers/zed.go",
+      "line": 358,
+      "params": [
+        {
+          "name": "modelID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func ZedWireProvider(modelID string) string"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "NormalizeAntigravityClientProfile",
+      "file": "internal/providers/antigravity_profile.go",
+      "line": 40,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "IsAntigravityClientProfile",
+      "file": "internal/providers/antigravity_profile.go",
+      "line": 57,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "GetCatalogModalities",
+      "file": "internal/providers/catalog_sync.go",
+      "line": 166,
+      "reason": "takes or returns a pointer (`*SyncedModelModalities`)"
+    },
+    {
+      "name": "SyncModelCatalog",
+      "file": "internal/providers/catalog_sync.go",
+      "line": 267,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "StartBackgroundCatalogSync",
+      "file": "internal/providers/catalog_sync.go",
+      "line": 432,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "GetCatalogByCategory",
+      "file": "internal/providers/category.go",
+      "line": 161,
+      "reason": "`map[Category][]ProviderMeta`: JSON object keys are strings"
+    },
+    {
+      "name": "GetEscalatingLockoutCooldown",
+      "file": "internal/providers/errorclassify.go",
+      "line": 421,
+      "reason": "uses `time.Duration` from another package"
+    },
+    {
+      "name": "NewEventStreamReader",
+      "file": "internal/providers/eventstream.go",
+      "line": 68,
+      "reason": "uses `io.Reader` from another package"
+    },
+    {
+      "name": "DecodeEventPayload",
+      "file": "internal/providers/eventstream.go",
+      "line": 303,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "SetFreePiClientVersionEndpointForTesting",
+      "file": "internal/providers/freepi_version.go",
+      "line": 61,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "FetchFreePiClientVersion",
+      "file": "internal/providers/freepi_version.go",
+      "line": 75,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "ResolveFreePiClientVersion",
+      "file": "internal/providers/freepi_version.go",
+      "line": 113,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "RefreshFreePiClientVersion",
+      "file": "internal/providers/freepi_version.go",
+      "line": 137,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "NormalizeNousModels",
+      "file": "internal/providers/nous.go",
+      "line": 139,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "NormalizeRoutedNousModels",
+      "file": "internal/providers/nous.go",
+      "line": 199,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "NormalizeNousFreeModels",
+      "file": "internal/providers/nous.go",
+      "line": 209,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "RefreshLead",
+      "file": "internal/providers/oauth.go",
+      "line": 134,
+      "reason": "uses `time.Duration` from another package"
+    },
+    {
+      "name": "RefreshToken",
+      "file": "internal/providers/oauth.go",
+      "line": 150,
+      "reason": "takes or returns a pointer (`*OAuthTokenResponse`)"
+    },
+    {
+      "name": "ParseOAuthConnection",
+      "file": "internal/providers/oauth.go",
+      "line": 179,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "ParseRefreshResponse",
+      "file": "internal/providers/oauth.go",
+      "line": 214,
+      "reason": "takes or returns a pointer (`*OAuthTokenResponse`)"
+    },
+    {
+      "name": "IsRefreshUnauthorized",
+      "file": "internal/providers/oauth_status.go",
+      "line": 33,
+      "reason": "takes an `error` value"
+    },
+    {
+      "name": "IsRefreshGrantDead",
+      "file": "internal/providers/oauth_status.go",
+      "line": 50,
+      "reason": "takes an `error` value"
+    },
+    {
+      "name": "WithStaticHeader",
+      "file": "internal/providers/providers.go",
+      "line": 159,
+      "reason": "takes or returns a pointer (`*ProviderConfig`)"
+    },
+    {
+      "name": "WithoutStaticHeader",
+      "file": "internal/providers/providers.go",
+      "line": 175,
+      "reason": "takes or returns a pointer (`*ProviderConfig`)"
+    },
+    {
+      "name": "MergeAnthropicBeta",
+      "file": "internal/providers/providers.go",
+      "line": 321,
+      "reason": "is variadic"
+    },
+    {
+      "name": "ZedLLMToken",
+      "file": "internal/providers/zed.go",
+      "line": 196,
+      "reason": "uses `context.Context` from another package"
+    },
+    {
+      "name": "ZedFetchModels",
+      "file": "internal/providers/zed.go",
+      "line": 285,
+      "reason": "uses `context.Context` from another package"
+    }
+  ]
+}

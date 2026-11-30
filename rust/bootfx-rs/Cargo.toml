@@ -2,7 +2,7 @@
 name = "bootfx-rs"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.89"
 publish = false
 description = "Rust port of `internal/integration/bootfx/`: integration test harness that boots the whole application graph"
 

@@ -1,0 +1,236 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/root/9router-rust",
+  "unit": "internal/clientconfig/",
+  "language": "go",
+  "kind": "ffi",
+  "crate_name": "clientconfig-rs",
+  "exports": [
+    {
+      "name": "Patch",
+      "file": "internal/clientconfig/configpatch.go",
+      "line": 106,
+      "params": [
+        {
+          "name": "src",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]byte"
+        },
+        {
+          "name": "format",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "native_type": "Format"
+        },
+        {
+          "name": "edits",
+          "ts_type": "({ KeyPath: string[]; Value: string; CreateIfMissing: boolean; ValueJSON: string; Delete: boolean })[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]Edit"
+        }
+      ],
+      "returns": "int[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]byte, error)",
+      "prototype": "func Patch(src []byte, format Format, edits []Edit) ([]byte, error)"
+    },
+    {
+      "name": "ReadConnectPassword",
+      "file": "internal/clientconfig/connect_password.go",
+      "line": 66,
+      "params": [
+        {
+          "name": "opts",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false,
+          "native_type": "PasswordOptions"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string, error)",
+      "prototype": "func ReadConnectPassword(opts PasswordOptions) (string, error)"
+    },
+    {
+      "name": "RejectPasswordFlag",
+      "file": "internal/clientconfig/connect_password.go",
+      "line": 183,
+      "params": [
+        {
+          "name": "args",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]string"
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(error)",
+      "prototype": "func RejectPasswordFlag(args []string) error"
+    },
+    {
+      "name": "DefaultAssertPublic",
+      "file": "internal/clientconfig/connect_url.go",
+      "line": 60,
+      "params": [
+        {
+          "name": "rawURL",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(error)",
+      "prototype": "func DefaultAssertPublic(rawURL string) error"
+    },
+    {
+      "name": "ValidateConnectURL",
+      "file": "internal/clientconfig/connect_url.go",
+      "line": 73,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "opts",
+          "ts_type": "{ AllowInsecure: boolean; DryRun: boolean; AssertPublic: unknown }",
+          "optional": false,
+          "rest": false,
+          "native_type": "ConnectURLOptions"
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(ConnectEndpoint, error)",
+      "prototype": "func ValidateConnectURL(raw string, opts ConnectURLOptions) (ConnectEndpoint, error)"
+    },
+    {
+      "name": "IDs",
+      "file": "internal/clientconfig/registry.go",
+      "line": 60,
+      "params": [],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]string)",
+      "prototype": "func IDs() []string"
+    },
+    {
+      "name": "Resolve",
+      "file": "internal/clientconfig/registry.go",
+      "line": 73,
+      "params": [
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(Adapter, error)",
+      "prototype": "func Resolve(name string) (Adapter, error)"
+    },
+    {
+      "name": "ResolveAll",
+      "file": "internal/clientconfig/registry.go",
+      "line": 84,
+      "params": [
+        {
+          "name": "names",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]string"
+        }
+      ],
+      "returns": "unknown[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "([]Adapter, error)",
+      "prototype": "func ResolveAll(names []string) ([]Adapter, error)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "WriteFileAtomic",
+      "file": "internal/clientconfig/atomicwrite.go",
+      "line": 74,
+      "reason": "uses the unexported type `guard`"
+    },
+    {
+      "name": "OriginOf",
+      "file": "internal/clientconfig/connect_redirect.go",
+      "line": 35,
+      "reason": "takes or returns a pointer (`*url.URL`)"
+    },
+    {
+      "name": "ConnectRedirectPolicy",
+      "file": "internal/clientconfig/connect_redirect.go",
+      "line": 75,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "DoConnect",
+      "file": "internal/clientconfig/connect_redirect.go",
+      "line": 164,
+      "reason": "takes or returns a pointer (`*http.Client`)"
+    },
+    {
+      "name": "RedactConnectError",
+      "file": "internal/clientconfig/connect_redirect.go",
+      "line": 176,
+      "reason": "takes an `error` value"
+    },
+    {
+      "name": "NewConnectClient",
+      "file": "internal/clientconfig/connect_redirect.go",
+      "line": 213,
+      "reason": "uses `http.RoundTripper` from another package"
+    },
+    {
+      "name": "BackupAndWrite",
+      "file": "internal/clientconfig/write.go",
+      "line": 24,
+      "reason": "uses the unexported type `guard`"
+    }
+  ]
+}

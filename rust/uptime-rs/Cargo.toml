@@ -1,0 +1,25 @@
+[package]
+name = "uptime-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+description = "Rust port of internal/uptime: pushes heartbeats to an Uptime Kuma push-monitor endpoint"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["blocking"] }
+tokio = { version = "1", features = ["macros", "rt", "time"] }
+tracing = "0.1"
+
+[profile.release]
+lto = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

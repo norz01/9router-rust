@@ -1,0 +1,133 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/root/9router-rust",
+  "unit": "internal/modelhealth/",
+  "language": "go",
+  "kind": "ffi",
+  "crate_name": "modelhealth-rs",
+  "exports": [
+    {
+      "name": "Default",
+      "file": "internal/modelhealth/config.go",
+      "line": 87,
+      "params": [],
+      "returns": "{ Enabled: boolean; IntervalMin: int; Threshold: int; Scope: unknown; AutoEnable: boolean }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(Config)",
+      "prototype": "func Default() Config"
+    },
+    {
+      "name": "ShouldDisable",
+      "file": "internal/modelhealth/config.go",
+      "line": 325,
+      "params": [
+        {
+          "name": "f",
+          "ts_type": "{ count: int; lastError: string; lastFailedAt: string; disabledByScheduler: boolean; resetAt: string; everProbed: boolean }",
+          "optional": false,
+          "rest": false,
+          "native_type": "Failures"
+        },
+        {
+          "name": "threshold",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func ShouldDisable(f Failures, threshold int) bool"
+    },
+    {
+      "name": "ResetLoopForTest",
+      "file": "internal/modelhealth/wire.go",
+      "line": 42,
+      "params": [],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func ResetLoopForTest()"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "ParseConfig",
+      "file": "internal/modelhealth/config.go",
+      "line": 134,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "MergeConfig",
+      "file": "internal/modelhealth/config.go",
+      "line": 162,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "RecordFailure",
+      "file": "internal/modelhealth/config.go",
+      "line": 248,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "RecordSuccess",
+      "file": "internal/modelhealth/config.go",
+      "line": 264,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "ClearSchedulerMark",
+      "file": "internal/modelhealth/config.go",
+      "line": 276,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "DecodeFailures",
+      "file": "internal/modelhealth/config.go",
+      "line": 292,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "AppendAudit",
+      "file": "internal/modelhealth/config.go",
+      "line": 363,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "DecodeAudit",
+      "file": "internal/modelhealth/config.go",
+      "line": 378,
+      "reason": "`any`: values of any type"
+    },
+    {
+      "name": "NewLoop",
+      "file": "internal/modelhealth/loop.go",
+      "line": 81,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "PublishLoop",
+      "file": "internal/modelhealth/wire.go",
+      "line": 25,
+      "reason": "takes or returns a pointer (`*Loop`)"
+    },
+    {
+      "name": "ActiveLoop",
+      "file": "internal/modelhealth/wire.go",
+      "line": 33,
+      "reason": "takes or returns a pointer (`*Loop`)"
+    }
+  ]
+}

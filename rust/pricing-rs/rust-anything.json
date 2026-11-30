@@ -1,0 +1,180 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/root/9router-rust",
+  "unit": "internal/pricing/",
+  "language": "go",
+  "kind": "ffi",
+  "crate_name": "pricing-rs",
+  "exports": [
+    {
+      "name": "IsFreeModel",
+      "file": "internal/pricing/cost.go",
+      "line": 54,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsFreeModel(model string) bool"
+    },
+    {
+      "name": "GetPricingForModel",
+      "file": "internal/pricing/cost.go",
+      "line": 79,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[{ InputPer1M: number; OutputPer1M: number; CachedPer1M: number; ReasoningPer1M: number; CacheCreationPer1M: number }, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(ModelPricing, bool)",
+      "prototype": "func GetPricingForModel(provider, model string) (ModelPricing, bool)"
+    },
+    {
+      "name": "CalculateCost",
+      "file": "internal/pricing/cost.go",
+      "line": 140,
+      "params": [
+        {
+          "name": "tokens",
+          "ts_type": "{ PromptTokens: int; CompletionTokens: int; CachedTokens: int; CacheCreationTokens: int; CacheCreation1hTokens: int; ReasoningTokens: int }",
+          "optional": false,
+          "rest": false,
+          "native_type": "TokenCounts"
+        },
+        {
+          "name": "p",
+          "ts_type": "{ InputPer1M: number; OutputPer1M: number; CachedPer1M: number; ReasoningPer1M: number; CacheCreationPer1M: number }",
+          "optional": false,
+          "rest": false,
+          "native_type": "ModelPricing"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(float64)",
+      "prototype": "func CalculateCost(tokens TokenCounts, p ModelPricing) float64"
+    },
+    {
+      "name": "EstimateCost",
+      "file": "internal/pricing/cost.go",
+      "line": 183,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "tokens",
+          "ts_type": "{ PromptTokens: int; CompletionTokens: int; CachedTokens: int; CacheCreationTokens: int; CacheCreation1hTokens: int; ReasoningTokens: int }",
+          "optional": false,
+          "rest": false,
+          "native_type": "TokenCounts"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(float64)",
+      "prototype": "func EstimateCost(provider, model string, tokens TokenCounts) float64"
+    },
+    {
+      "name": "GetPricing",
+      "file": "internal/pricing/cost.go",
+      "line": 192,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "[{ InputPer1M: number; OutputPer1M: number; CachedPer1M: number; ReasoningPer1M: number; CacheCreationPer1M: number }, boolean]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(ModelPricing, bool)",
+      "prototype": "func GetPricing(provider, model string) (ModelPricing, bool)"
+    },
+    {
+      "name": "FormatPerTokenPrice",
+      "file": "internal/pricing/format.go",
+      "line": 20,
+      "params": [
+        {
+          "name": "ratePer1M",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float64"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func FormatPerTokenPrice(ratePer1M float64) string"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "BuildOpenRouterPricing",
+      "file": "internal/pricing/format.go",
+      "line": 34,
+      "reason": "takes or returns a pointer (`*OpenRouterPricing`)"
+    }
+  ]
+}

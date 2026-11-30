@@ -1,0 +1,29 @@
+[package]
+name = "semanticcache-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+description = "Rust port of internal/semanticcache — semantic/prompt cache with LRU store, SQLite persistence, and cache-key hashing"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+db-rs = { path = "../db-rs" }
+handlerutil-rs = { path = "../handlerutil-rs" }
+fastjson-rs = { path = "../fastjson-rs" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hex = "0.4"
+
+[profile.release]
+lto = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

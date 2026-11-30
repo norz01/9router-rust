@@ -1,0 +1,193 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/root/9router-rust",
+  "unit": "internal/daemon/",
+  "language": "go",
+  "kind": "ffi",
+  "crate_name": "daemon-rs",
+  "exports": [
+    {
+      "name": "Dir",
+      "file": "internal/daemon/daemon.go",
+      "line": 62,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func Dir() string"
+    },
+    {
+      "name": "PIDFile",
+      "file": "internal/daemon/daemon.go",
+      "line": 67,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func PIDFile() string"
+    },
+    {
+      "name": "LogPath",
+      "file": "internal/daemon/daemon.go",
+      "line": 72,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func LogPath() string"
+    },
+    {
+      "name": "RegisterPID",
+      "file": "internal/daemon/daemon.go",
+      "line": 80,
+      "params": [],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func RegisterPID()"
+    },
+    {
+      "name": "UnregisterPID",
+      "file": "internal/daemon/daemon.go",
+      "line": 89,
+      "params": [],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "()",
+      "prototype": "func UnregisterPID()"
+    },
+    {
+      "name": "RunningPID",
+      "file": "internal/daemon/daemon.go",
+      "line": 104,
+      "params": [],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(int)",
+      "prototype": "func RunningPID() int"
+    },
+    {
+      "name": "Start",
+      "file": "internal/daemon/daemon.go",
+      "line": 118,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "extraArgs",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]string"
+        }
+      ],
+      "returns": "{ PID: int; URL: string; Existing: boolean }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(StartResult, error)",
+      "prototype": "func Start(url string, extraArgs []string) (StartResult, error)"
+    },
+    {
+      "name": "Stop",
+      "file": "internal/daemon/daemon.go",
+      "line": 186,
+      "params": [],
+      "returns": "{ Stopped: boolean; PID: int; Reason: string }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(StopResult, error)",
+      "prototype": "func Stop() (StopResult, error)"
+    },
+    {
+      "name": "Restart",
+      "file": "internal/daemon/daemon.go",
+      "line": 259,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "extraArgs",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "[]string"
+        }
+      ],
+      "returns": "{ PID: int; URL: string; Existing: boolean }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(StartResult, error)",
+      "prototype": "func Restart(url string, extraArgs []string) (StartResult, error)"
+    },
+    {
+      "name": "IsBackgroundProcess",
+      "file": "internal/daemon/health.go",
+      "line": 34,
+      "params": [],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool)",
+      "prototype": "func IsBackgroundProcess() bool"
+    },
+    {
+      "name": "LogTail",
+      "file": "internal/daemon/runlog.go",
+      "line": 142,
+      "params": [
+        {
+          "name": "maxLines",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(string)",
+      "prototype": "func LogTail(maxLines int) string"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
