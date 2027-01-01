@@ -1,0 +1,17 @@
+[package]
+name = "aws-rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+hmac = "0.12.1"
+sha2 = "0.10.9"
+hex = "0.4.3"
+regex = "1.10.3"
+url = "2.5.3"
+tokio = { version = "1.43.0", features = ["time", "macros", "rt-multi-thread"] }
+
+[dev-dependencies]
+
+[lib]
+path = "src/lib.rs"

@@ -57,14 +57,31 @@ replaced by idiomatic Rust iterators.
 Consequences: `internal/app` and `internal/service` fx wiring rebuilt by hand; chi middleware
 converted to tower layers/axum middleware; `lo.Map`/`lo.Filter` become `iter.map`/`iter.filter`.
 
-## ADR-006: Targets — Linux x86_64 + aarch64, MSRV 1.84, single static binary, no C deps
+## ADR-006: Targets — Linux x86_64 + aarch64, MSRV 1.85, single static binary, no C deps
 Status: accepted (2026-11-21)
 Context: repo AGENTS.md §4.F requires every CROSS_TARGETS target to build with CGO_ENABLED=0;
 single portable binary guarantee. rusqlite/sqlx-sqlite bundle libsqlite3 via cc → ruled out.
-Decision: Linux x86_64 and aarch64 release targets (Windows/macOS maybe later), MSRV 1.84,
+edition 2024 crates require MSRV 1.85+, so the toolchain must be 1.85+.
+Decision: Linux x86_64 and aarch64 release targets (Windows/macOS maybe later), MSRV 1.85,
 single static binary, no C compiler required at build. SQLite crate must build without cc.
 Consequences: rules out rusqlite and sqlx-sqlite; research D4 (rust/research/modernc.org-sqlite.md)
 must find a no-C SQLite crate or the DB unit stays blocked.
+
+## ADR-006-amend: SQLite build-time exception — statically linked bundled SQLite allowed
+Status: accepted (2026-12-31)
+Context: ADR-006's "no C compiler / no C deps" rule blocks `rusqlite`/`sqlx-sqlite` because they
+bundle `libsqlite3` via `cc`. `internal/db/` (Wave 4, 13,618 lines) and `internal/browsercookies/`
+(Wave 0, 1,374 lines) cannot be ported without a SQLite crate, and no mature pure-Rust SQLite crate
+exists (see rust/research/modernc.org-sqlite.md). Amending ADR-006 to permit statically linked
+bundled SQLite so both units can proceed.
+Decision: `rusqlite` with the `bundled` feature (or `sqlx` SQLite) may be used, statically linking
+`libsqlite3.a` into the Linux `x86_64`/`aarch64` static binary. The build may invoke a C compiler
+(musl/zig-cc) to compile the bundled SQLite C source, but the *runtime* binary has zero dynamic C
+dependencies — `libsqlite3` is fully statically linked, no `.so` at runtime.
+Consequences: ADR-006's no-C rule is relaxed *only* for SQLite bundling. All other crates must
+still build with `CGO_ENABLED=0` equivalent (no cc). The `bundled` feature must be pinned and
+audited like any other dependency. `internal/db/` is unblocked for Wave 4; `internal/browsercookies/`
+is unblocked for Wave 0.
 
 ## ADR-007: Checkpoints — stop for go-ahead after every wave
 Status: accepted (2026-11-21)

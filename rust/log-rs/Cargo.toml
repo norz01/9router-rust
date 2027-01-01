@@ -1,0 +1,24 @@
+[package]
+name = "log-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+description = "Rust port of `internal/log/`: structured leveled logging with in-memory console capture and rotating file output"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+regex = "1.13"
+serde_json = "1"
+
+[profile.release]
+lto = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

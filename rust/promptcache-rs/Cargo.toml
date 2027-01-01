@@ -1,0 +1,25 @@
+[package]
+name = "promptcache-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+description = "Rust port of `internal/promptcache/`: a memory-bounded LRU cache for prompt responses with SHA-256 request hashing"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+sha2 = "0.11"
+indexmap = "2"
+serde_json = "1"
+
+[profile.release]
+lto = true
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"
